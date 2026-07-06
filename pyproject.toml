@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhuanghao-cutout"
+version = "0.1.0"
+description = "Offline portable cutout tool for home and personal use."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "numpy>=1.26",
+    "opencv-contrib-python-headless>=4.10",
+    "uvicorn[standard]>=0.29",
+    "pillow>=10.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+gpu = ["onnxruntime-gpu[cuda,cudnn]==1.26.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
